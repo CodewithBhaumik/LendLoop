@@ -1,8 +1,13 @@
 # Build output
-target/
+backend/target/
+frontend/dist/
+frontend/node_modules/
 
-# Local database credentials (copy config/db.properties.example)
-config/db.properties
+# Photos and evidence uploaded while running locally
+backend/uploads/
+
+# Local secrets (copy .env.example to .env)
+.env
 
 # IDE files
 .idea/

@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: lendloop
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lendloop}
+    username: ${DB_USERNAME:lendloop}
+    password: ${DB_PASSWORD:lendloop}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # Flyway owns the schema; Hibernate only checks it matches the entities
+  flyway:
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 40MB
+  # E-mail: set SPRING_MAIL_HOST / SPRING_MAIL_PORT / SPRING_MAIL_USERNAME / SPRING_MAIL_PASSWORD to send real
+  # verification e-mails. Without them, e-mails are kept in the in-app demo inbox.
+  mail:
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+
+lendloop:
+  college:
+    name: Thapar Institute of Engineering and Technology
+    short-name: TIET
+    email-domains: thapar.edu
+    # Generic rule (5-20 letters, digits, '-' or '/'). Replace it with the institute's official
+    # roll-number format once confirmed by the administration - LendLoop does not guess it.
+    roll-number-pattern: "^[A-Za-z0-9/-]{5,20}$"
+    roll-number-hint: As printed on your college ID card
+  jwt:
+    secret: ${JWT_SECRET:}          # at least 32 characters; a random one is generated when empty
+    expiry-hours: 12
+  uploads-dir: ${UPLOADS_DIR:./uploads}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  mail-from: ${MAIL_FROM:no-reply@lendloop.local}
+  demo-mode: false
+  rules:
+    offer-expiry-hours: 48
+    listing-lifetime-days: 60
+    otp-minutes: 10
+    max-advance-booking-days: 60
+    deposit-settlement-days: 7
+  maintenance-interval-ms: 300000
+
+logging:
+  level:
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: error
+
+---
+# Synthetic demo data (students, listings, deals, disputes). Enable with SPRING_PROFILES_ACTIVE=demo.
+spring:
+  config:
+    activate:
+      on-profile: demo
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo
+lendloop:
+  demo-mode: true
