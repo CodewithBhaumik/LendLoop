@@ -1,8 +1,0 @@
-# LendLoop database connection.
-# Copy this file to config/db.properties and fill in your MySQL details.
-# The file stays on your computer; the app never shows these values in the UI.
-db.host=localhost
-db.port=3306
-db.name=lendloop
-db.user=lendloop_app
-db.password=change-me

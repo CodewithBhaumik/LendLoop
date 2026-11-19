@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" font-family="Inter, Arial, sans-serif">
+  <!-- Generic chat screenshot used as synthetic demo evidence. Text lines are placeholders. -->
+  <rect width="360" height="480" rx="28" fill="#0F172A"/>
+  <rect x="12" y="12" width="336" height="456" rx="20" fill="#F6F7FB"/>
+  <rect x="12" y="12" width="336" height="64" rx="20" fill="#FFFFFF"/>
+  <circle cx="46" cy="44" r="16" fill="#818CF8"/>
+  <text x="72" y="40" font-size="14" font-weight="700" fill="#0F172A">Chat screenshot</text>
+  <text x="72" y="58" font-size="11" fill="#8A94A6">Demo evidence (synthetic)</text>
+  <rect x="28" y="100" width="210" height="54" rx="14" fill="#FFFFFF" stroke="#E6E8EF"/>
+  <rect x="42" y="116" width="170" height="8" rx="4" fill="#D5DAE3"/>
+  <rect x="42" y="132" width="120" height="8" rx="4" fill="#D5DAE3"/>
+  <rect x="122" y="170" width="210" height="54" rx="14" fill="#4F46E5"/>
+  <rect x="136" y="186" width="176" height="8" rx="4" fill="#C7D2FE"/>
+  <rect x="136" y="202" width="130" height="8" rx="4" fill="#C7D2FE"/>
+  <rect x="28" y="240" width="190" height="36" rx="14" fill="#FFFFFF" stroke="#E6E8EF"/>
+  <rect x="42" y="254" width="150" height="8" rx="4" fill="#D5DAE3"/>
+  <rect x="122" y="292" width="210" height="54" rx="14" fill="#4F46E5"/>
+  <rect x="136" y="308" width="180" height="8" rx="4" fill="#C7D2FE"/>
+  <rect x="136" y="324" width="96" height="8" rx="4" fill="#C7D2FE"/>
+  <rect x="28" y="404" width="304" height="44" rx="14" fill="#FFFFFF" stroke="#D5DAE3"/>
+  <text x="44" y="431" font-size="12" fill="#8A94A6">Write a message...</text>
+</svg>
