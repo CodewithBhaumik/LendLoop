@@ -20,6 +20,11 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+      # The Maven wrapper downloads Maven itself; keeping it cached avoids a network download on every run.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
       - name: Build and run all tests
         run: ./mvnw -B verify
       - name: Keep test reports when something fails
